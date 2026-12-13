@@ -9,10 +9,19 @@ let started = false;
 // fullscreen
 // ------------------------------
 function enterFullscreen() {
-    if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(err => {
-            console.log("Fullscreen not available:", err);
-        });
+    if (!document.fullscreenEnabled) {
+        return;
+    }
+    try {
+        const promise = document.documentElement.requestFullscreen();
+
+        if (promise && typeof promise.catch === "function") {
+            promise.catch(() => {
+                // Fullscreen non disponibile: continua normalmente
+            });
+        }
+    } catch (error) {
+        // Ignora eventuali errori
     }
 }
 
