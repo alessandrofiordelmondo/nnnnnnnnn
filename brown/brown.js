@@ -6,6 +6,17 @@ let started = false;
 
 
 // ------------------------------
+// fullscreen
+// ------------------------------
+function enterFullscreen() {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+            console.log("Fullscreen not available:", err);
+        });
+    }
+}
+
+// ------------------------------
 // CANVAS
 // ------------------------------
 
@@ -265,6 +276,8 @@ async function startExperience() {
     if (started) return;
 
     started = true;
+
+    enterFullscreen();
 
     startMessageDiv.remove();
 

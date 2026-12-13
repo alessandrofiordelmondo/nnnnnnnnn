@@ -4,6 +4,16 @@ let whiteNoise;
 let started = false;
 
 // ------------------------------
+// fullscreen
+// ------------------------------
+function enterFullscreen() {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+            console.log("Fullscreen not available:", err);
+        });
+    }
+}
+// ------------------------------
 // CANVAS
 // ------------------------------
 const canvas = document.getElementById("noise-canvas");
@@ -115,6 +125,7 @@ async function startAudio() {
 async function startExperience() {
     if (started) return;
     started = true;
+    enterFullscreen();
     startMessageDiv.remove();
     requestAnimationFrame(animateNoise);
     await startAudio();
